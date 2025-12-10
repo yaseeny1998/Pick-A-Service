@@ -1,16 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { MapPin, Phone } from 'lucide-react';
 
+const heroImages = [
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80", // Glass Skyscraper
+  "https://images.unsplash.com/photo-1506443432602-c0935b68dc11?auto=format&fit=crop&w=1920&q=80", // Modern Facade
+  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1920&q=80"  // Corporate Glass
+];
+
 export const Hero: React.FC = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div id="home" className="relative bg-slate-900 pt-20">
-      {/* Background Image with Overlay */}
+      {/* Background Image Carousel with Overlay */}
       <div className="absolute inset-0 overflow-hidden">
-        <img
-          src="https://picsum.photos/1920/1080"
-          alt="High rise building glass cleaning"
-          className="w-full h-full object-cover opacity-40"
-        />
+        {heroImages.map((img, index) => (
+          <img
+            key={img}
+            src={img}
+            alt={`Hero background ${index + 1}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              index === currentImageIndex ? 'opacity-40' : 'opacity-0'
+            }`}
+          />
+        ))}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 to-slate-900/30 mix-blend-multiply" />
       </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Repeat, Star, Zap, Sparkles } from 'lucide-react';
+import { ShieldCheck, Repeat, Star, Zap, Sparkles, Building2, Gem, Briefcase, Landmark } from 'lucide-react';
 
 export const Features: React.FC = () => {
   return (
@@ -80,6 +80,36 @@ export const Features: React.FC = () => {
             </div>
 
         </div>
+
+        {/* Client Logos Section */}
+        <div className="mt-24 pt-10 border-t border-brand-600/50">
+            <p className="text-center text-brand-300 font-medium mb-10 text-sm tracking-widest uppercase">
+              Trusted by Top Establishments in Hyderabad
+            </p>
+            <div className="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60">
+               {/* Mock Logo 1 */}
+               <div className="flex items-center gap-3 group hover:opacity-100 transition-opacity duration-300 cursor-default">
+                  <Building2 className="h-10 w-10 text-white" />
+                  <span className="text-2xl font-bold tracking-tighter text-white">InnoTowers</span>
+               </div>
+               {/* Mock Logo 2 */}
+               <div className="flex items-center gap-3 group hover:opacity-100 transition-opacity duration-300 cursor-default">
+                  <Gem className="h-10 w-10 text-white" />
+                  <span className="text-2xl font-bold tracking-tighter text-white">CrystalPlaza</span>
+               </div>
+               {/* Mock Logo 3 */}
+               <div className="flex items-center gap-3 group hover:opacity-100 transition-opacity duration-300 cursor-default">
+                  <Briefcase className="h-10 w-10 text-white" />
+                  <span className="text-2xl font-bold tracking-tighter text-white">CorpHub</span>
+               </div>
+               {/* Mock Logo 4 */}
+               <div className="flex items-center gap-3 group hover:opacity-100 transition-opacity duration-300 cursor-default">
+                  <Landmark className="h-10 w-10 text-white" />
+                  <span className="text-2xl font-bold tracking-tighter text-white">GrandEstate</span>
+               </div>
+            </div>
+        </div>
+
       </div>
     </section>
   );

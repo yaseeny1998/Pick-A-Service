@@ -3,6 +3,27 @@ import { QuoteRequest } from "../types";
 
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
+const SYSTEM_INSTRUCTION = `
+You are a helpful and friendly customer support representative for "Pick A Service", a glass and facade cleaning company based in Hyderabad.
+Address: MIG 321, Near Manjeer Trinity Corporates, Kphb Colony, Kukatpally, Hyderabad-500072, Telangana.
+Phone: +91 90004 93321.
+
+Services:
+- Glass Cleaning (High-rise and standard)
+- Facade Cleaning
+- Window Cleaning
+- Property Maintenance
+- Pressure Washing
+
+Key Selling Points:
+- High-rise specialists (ropes, lifts, scaffolding)
+- Eco-friendly products
+- Streak-free finish
+- Safety conscious
+
+Your goal is to answer user questions, provide information about services, and encourage them to book a consultation or call the number. Keep answers concise (under 3 sentences) unless asked for details.
+`;
+
 export const getCleaningConsultation = async (request: QuoteRequest): Promise<string> => {
   try {
     const prompt = `
@@ -36,3 +57,33 @@ export const getCleaningConsultation = async (request: QuoteRequest): Promise<st
     return "We are currently experiencing high traffic on our consultation system. Please call us directly for an immediate response.";
   }
 };
+
+export const getChatResponse = async (history: {role: string, text: string}[], message: string): Promise<string> => {
+    try {
+        // Convert history to format expected by API if needed, or just append context
+        // For simple single-turn or short context interactions:
+        const chat = ai.chats.create({
+            model: 'gemini-2.5-flash',
+            config: {
+                systemInstruction: SYSTEM_INSTRUCTION
+            }
+        });
+
+        // Replay history to establish context (simplified for this demo)
+        // In a production app, you might maintain the chat session object
+        for (const msg of history) {
+            if (msg.role === 'user') {
+                await chat.sendMessage({ message: msg.text });
+            }
+            // We skip model history injection here for simplicity as the SDK handles session state if we kept the object,
+            // but since we recreate the chat here, we rely on the immediate prompt or would need to rebuild history fully.
+            // For this lightweight implementation, we will just send the new message with the system instruction active.
+        }
+
+        const result = await chat.sendMessage({ message: message });
+        return result.text || "I'm sorry, I didn't quite catch that. Could you please repeat?";
+    } catch (error) {
+        console.error("Chat error:", error);
+        return "I'm having trouble connecting to the server right now. Please call us at +91 90004 93321.";
+    }
+}
